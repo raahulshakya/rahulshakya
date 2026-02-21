@@ -77,6 +77,7 @@ function App() {
       
       {/* Navigation */}
       <Navigation />
+      <div className="h-16 md:h-20" /> {/* Spacer for fixed nav */} 
       
       {/* Main content */}
       <main className="relative">
