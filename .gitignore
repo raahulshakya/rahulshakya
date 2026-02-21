@@ -1,0 +1,52 @@
+
+# Node modules
+node_modules/
+
+# Dependency directories
+/.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+public/build/
+
+# Vite/npm caches
+.vite/
+.cache/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Coverage
+coverage/
+coverage-final.json
+nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Misc
+*.tgz
+*.lock-wscript
+__pycache__/
+

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import useTheme from '../hooks/use-theme';
 
 const navLinks = [
   { label: 'Work', href: '#work' },
@@ -9,6 +10,7 @@ const navLinks = [
 ];
 
 export default function Navigation() {
+  const { theme, toggle } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -61,6 +63,13 @@ export default function Navigation() {
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
+            <button
+              onClick={() => toggle()}
+              aria-label="Toggle theme"
+              className="p-2 rounded-md text-text-primary hover:bg-white/5 transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
             {navLinks.map((link) => (
               <button
                 key={link.label}
@@ -120,6 +129,14 @@ export default function Navigation() {
             }}
           >
             Start a project
+          </button>
+          <button
+            onClick={() => toggle()}
+            className="mt-6 p-3 rounded-md bg-white/5 text-text-primary flex items-center gap-2"
+            style={{ transitionDelay: isMenuOpen ? '260ms' : '0ms' }}
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            <span className="text-sm">{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
         </div>
       </div>
